@@ -66,7 +66,7 @@ export MANTENG_TOKEN='粘贴你的 token'
 | 语音合成 | “用‘我的声音’朗读这段文案，并给我音频文件。” |
 | 人声分离 | “把这段视频里的人声和背景音分开，保留人声。” |
 | 换音色 | “把这段音频里的声音换成另一个音色。” |
-| 视频处理 | “把这段视频剪成 30 秒，去掉开头 5 秒，并增强画质。” |
+| 视频处理 | “把这段视频剪成 30 秒，去掉开头 5 秒，并去掉声音。” |
 | 视频翻译 | “把这段中文视频翻译成英文配音，保留原字幕样式。” |
 | 数字人视频 | “用这张形象和这个音色，生成一段 30 秒口播视频。” |
 | 生成 PPT | “根据这份文档生成一份 10 页、适合投资人的 PPT。” |
@@ -117,8 +117,6 @@ export MANTENG_TOKEN='粘贴你的 token'
 | 换音色 | `change_voice` |
 | 音频剪辑、转格式 | `edit_audio` |
 | 视频剪辑 | `edit_video` |
-| 换脸 | `face_swap` |
-| 画质增强 | `enhance_media` |
 | 抠图、图片处理 | `image_process` |
 | 视频翻译 | `translate_video` |
 | PPT 数字人讲解视频 | `ppt_video` |
@@ -221,7 +219,7 @@ nextAction=blocked → 请用户补充信息
 
 **素材处理**
 
-`change_voice`、`separate_vocals`、`edit_audio`、`edit_video`、`face_swap`、`enhance_media`、`image_process`、`translate_video`、`ppt_video`
+`change_voice`、`separate_vocals`、`edit_audio`、`edit_video`、`image_process`、`translate_video`、`ppt_video`
 
 **克隆与资产**
 

@@ -13,9 +13,8 @@
 | 🎵 声音克隆 | 上传样本，克隆任意声音 | [飞书文档](https://my.feishu.cn/wiki/EUhywMMeeilCCCkDS46cvHSqnyg) |
 | 👤 数字人定制 | 定制专属形象 | [飞书文档](https://my.feishu.cn/wiki/JD5hwHCVMif1j4kHI4ocnnnNnch) |
 | 🔄 声音转换 | 任意声音转目标音色 | [飞书文档](https://my.feishu.cn/wiki/NG76wwVneiPfp8kshdjcpwyVn9c) |
-| 🎞️ 动画视频 | 数据/产品/内容一键生成动画 | [飞书文档](https://my.feishu.cn/wiki/UaD9wYgcRi5ouhkD0HXcYeiwnjb) |
+| 🎞️ 动效短片 | 数据/产品/内容一键生成动效短片 | [飞书文档](https://my.feishu.cn/wiki/UaD9wYgcRi5ouhkD0HXcYeiwnjb) |
 | 🖼️ AI绘图 | 文生图、图生图 | [飞书文档](https://my.feishu.cn/wiki/NNwxw1FJ1io1rQkOlIBcLLFdnS6) |
-| 🎭 换脸 | 高精度面部替换 | [使用帮助](https://my.feishu.cn/wiki/GJwJwmY9MiR399kGkqfcjAUanVf) |
 | 💬 数字人交互 | 实时语音对话数字人 | [飞书文档](https://my.feishu.cn/wiki/B9J8w6eqTiZK3SkbavmcHcQDnOh) |
 
 ---
@@ -40,5 +39,4 @@
 ## 其他资源
 
 - [在线服务定价方案](https://www.mindtechassist.com/subscribe)
-
 
