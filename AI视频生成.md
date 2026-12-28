@@ -1,7 +1,6 @@
 # AI 视频生成
 
-> 口径基准（2026-12-28）：**AI 视频生成是对外主服务；「图片数字人 / 照片对口型」是它的一种能力，不再是独立服务。**
-> 本文是这块的唯一结构说明，其它文档、落地页、问答与稿件的口径以本文为准。
+> 口径基准（2026-12-28）：**AI 视频生成是对外主服务；「图片数字人 / 照片对口型」是它的一种能力，不再是独立服务。** 本文是唯一结构说明。
 
 ## 一、产品结构
 
@@ -10,9 +9,9 @@
 | 主服务 | AI 视频生成 | 工作台 `/ai-video`；落地页 `/ai-video-generator/` |
 | 生成方式 | 文生视频 / 图生视频 / 首尾帧 / 全能参考 | 页面顶部四个模式 |
 | 其中一种能力 | 图片数字人（照片对口型、口播） | 全能参考里的「开口说话」「图片数字人」「带货口播」「产品种草」等模板 |
-| SEO 长尾入口 | `/photo-digital-human/` | 落地页仍在，但 CTA 指向 `/ai-video`，描述已按 AI 视频秒桶统一 |
+| SEO 长尾入口 | `/photo-digital-human/` | 落地页仍在，CTA 指向 `/ai-video`，描述按 AI 视频秒桶统一 |
 
-对外一律叫「AI 视频生成」，**不暴露上游供应商或模型名**。「照片数字人」只作为 SEO 长尾词与用户习惯说法保留在落地页/问答里，不指代一个独立产品或独立计费账户。
+对外一律叫「AI 视频生成」，**不暴露上游供应商或模型名**。「照片数字人」只作为 SEO 长尾词与用户习惯说法保留，不指代独立产品或独立计费账户。
 
 ## 二、四种生成方式
 
@@ -78,22 +77,9 @@
 
 **拉取式任务没有 worker 心跳**：提交即置 `PROCESSING`（留 `QUEUE` 会被通用调度器当死任务扫走退款），靠 `advance` 定时拉取并 `touchHeartbeat` 保活。同类型下不同链路的记录靠 payload / prompt 归属区分，**所有「按 service_type 扫在途记录」的逻辑都必须先判归属再动手**（见 `VideoGenerationStrategy#advance`）。
 
-## 五、已下线与内部口径（别再对外写）
+## 五、边界
 
-1. **原「照片数字人」独立服务已下线**。旧形态是火山 OmniHuman 2.0：一张照片 + 音频/文案 → 720P 说话视频，0.6 元/秒、独立「照片数字人时长」账户、最长 5 分钟 / 1200 字、`image_lipsync` 工具名，还有一套专门的照片要求与提示词指南。现在 `PhotoHumanServiceImpl` 的 `submit` / `confirmOnRecord` / `previewVoice` **没有任何 controller 调用**，只剩 `PhotoHumanWatchdog` 调 `refresh` / `fail` 收尾历史在途单。旧规格、旧价、旧工具名都不再适用。
-2. `PHOTO_HUMAN` 枚举与 `PHOTO_HUMAN_FEN_PER_SECOND` 常量**已从代码删除**；全仓库只剩 OSS 目录名 `photo_human`，别把它读成产品名或计费桶。
-3. `IMAGE_LIP_SYNC("动效短片画中画（内部）", 300)` 是**动效短片内部画中画子账单**（自研 AVTR-1，300 积分/分钟、不足 1 分钟按 1 分钟），走通用积分，不是对外产品。禁止在任何页面、落地页、文档、`llms.txt` 或通知里写成「照片数字人 300 积分/分钟」。
-4. `PackageTypeEnum.IMAGE_LIP_SYNC` 是 2024 年后停售的历史套餐，仅保留给历史订单 `valueOf` / 展示；新单走 `AI_VIDEO_RECHARGE`。
-5. `/lip_sync/submit_img_lip_sync`、`/lip_sync/submit_image_avatar` 均已 `@Deprecated`，前端无调用方，仅内部画中画链路沿用；不要作为对外产品入口写进 API 文档或示例。
-6. 历史数据兼容：配音单与成片单曾共用 `AI_VIDEO`，靠 `payload.voiceOnly` 区分；新单不再产生这种记录，兼容条件保留在 `PhotoHumanServiceImpl` 的「我的作品」分页里。
-7. 邀请奖励发放秒数时，若桶已过期须用覆盖式 `addServiceQuota` 作废旧余额——`addServiceQuotaIncrement` 取 `max(现有到期日, 新到期日)`，只延不缩，会让已过期余额「复活」。
-
-## 六、对外内容现状（口径已统一，仅层级待统一）
-
-- `scripts/docs_data.py` 的问答分类仍是 `('photo', '照片数字人与 AI 视频')`，其中 `ai-video-bucket` / `ai-video-model` 两页及 43 篇改写稿的价格、秒桶、四模式口径**均已是新口径**（0.5 元/秒、3 个月、独立秒桶），只是仍把「照片数字人」当并列栏目名。
-- `/photo-digital-human/` 落地页描述已改为「按 0.5 元/秒独立 AI 视频秒桶计费」，CTA 指向 `/ai-video`，属正常的长尾 SEO 入口，不是旧服务 resurrect。
-- 若要彻底统一层级，可把分类名改成「AI 视频生成」、把文案里的「照片数字人」改成「AI 视频生成 · 图片数字人」，但这会触发 `gen_marketing.py` 重新生成全部问答页并需重新构建发布，属发布动作，另行安排。
-
-## 七、变更记录
-
-- 2026-12-28：按「原照片数字人服务下线、图片数字人归入 AI 视频生成」重整理；删除旧稿 `照片数字人.md`，同步 `数字人服务功能.md`、`数字人与语音合成服务.md`、`API_DOC.md`、`MCP.md`、`README.md` 与两篇上线稿的过时口径。
+- 原「照片数字人」独立服务已下线；`PHOTO_HUMAN` 枚举与单价常量已删除，`photo_human` 只是 OSS 目录名。旧规格（0.6 元/秒、5 分钟/1200 字、`image_lipsync` 工具名）不再适用。
+- `IMAGE_LIP_SYNC` 是动效短片的内部画中画子账单（300 积分/分钟、走通用积分），`PackageTypeEnum.IMAGE_LIP_SYNC` 是停售的历史套餐；`/lip_sync/submit_img_lip_sync`、`/lip_sync/submit_image_avatar` 已废弃，仅内部画中画沿用。以上均不是对外产品，禁止写进页面、文档、`llms.txt` 或通知。
+- 历史兼容：配音单与成片单曾共用 `AI_VIDEO`，靠 `payload.voiceOnly` 区分；新单不再产生这种记录。
+- `/photo-digital-human/` 是保留的 SEO 长尾入口，CTA 指回 `/ai-video`，描述已按秒桶统一。
