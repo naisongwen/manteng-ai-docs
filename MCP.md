@@ -119,6 +119,7 @@ export MANTENG_TOKEN='粘贴你的 token'
 | 视频剪辑 | `edit_video` |
 | 抠图、图片处理 | `image_process` |
 | 视频翻译 | `translate_video` |
+| AI 视频生成（含图片数字人 / 照片对口型） | `video_generation` |
 | PPT 数字人讲解视频 | `ppt_video` |
 
 ### 3.4 生成可编辑 PPT
@@ -132,6 +133,7 @@ export MANTENG_TOKEN='粘贴你的 token'
 ### 3.5 数字人和动效短片
 
 - 数字人讲解视频：准备一张形象图和一个音色，直接描述视频主题与时长。
+- AI 视频生成：文生、图生、首尾帧与全能参考；想让照片里的人开口说话，用全能参考里的「开口说话 / 图片数字人」口播模板，走 `video_generation` 工具与独立 AI 视频秒桶（0.5 元/秒）。
 - 动效短片：提供产品素材、卖点和目标时长，客户端会先出方案，再继续渲染。
 - `animation_video_plan` 使用的声音需要是用户自己克隆的音色。
 
