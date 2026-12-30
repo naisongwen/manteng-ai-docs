@@ -1,43 +1,58 @@
-# 蔓藤AI 产品文档导航
+# 蔓藤AI 文档库
+
+> 一站式 AI 数字人与内容创作平台：数字人口播、AI 视频生成、声音克隆与配音、AI 音乐生成、数字人讲 PPT、AI 生成 PPT、视频翻译、视频字幕、动效短片、人声分离与音色转换。
+>
+> 官网：<https://www.mindtechassist.com> · 计费说明：<https://www.mindtechassist.com/pricing/> · 常见问题：<https://www.mindtechassist.com/docs/>
 
 ---
 
-## 在线应用 (manteng-ai)
+## 快速开始
 
-访问地址：[mindtechassist.com](https://mindtechassist.com)
-
-| 服务 | 简介 | 使用帮助 |
-|------|------|----------|
-| 🎬 数字人PPT | 上传PPT，AI数字人自动讲解 | [飞书文档](https://my.feishu.cn/wiki/JsWVwkL7oiywR2khos0cADFOnLH) |
-| 🎥 AI 视频生成 | 文生/图生/首尾帧/全能参考，含图片数字人（照片对口型） | [结构说明](./AI视频生成.md) · [落地页](https://www.mindtechassist.com/ai-video-generator/) |
-| 🎤 语音合成 | 文本转语音，30+语言支持 | [飞书文档](https://my.feishu.cn/wiki/EUhywMMeeilCCCkDS46cvHSqnyg) |
-| 🎵 声音克隆 | 上传样本，克隆任意声音 | [飞书文档](https://my.feishu.cn/wiki/EUhywMMeeilCCCkDS46cvHSqnyg) |
-| 👤 数字人定制 | 定制专属形象 | [飞书文档](https://my.feishu.cn/wiki/JD5hwHCVMif1j4kHI4ocnnnNnch) |
-| 🔄 声音转换 | 任意声音转目标音色 | [飞书文档](https://my.feishu.cn/wiki/NG76wwVneiPfp8kshdjcpwyVn9c) |
-| 🎞️ 动效短片 | 数据/产品/内容一键生成动效短片 | [飞书文档](https://my.feishu.cn/wiki/UaD9wYgcRi5ouhkD0HXcYeiwnjb) |
-| 🖼️ AI绘图 | 文生图、图生图 | [飞书文档](https://my.feishu.cn/wiki/NNwxw1FJ1io1rQkOlIBcLLFdnS6) |
-| 💬 数字人交互 | 实时语音对话数字人 | [飞书文档](https://my.feishu.cn/wiki/B9J8w6eqTiZK3SkbavmcHcQDnOh) |
+- [产品全景与上手指南](./guides/产品全景与上手指南.md)：一个网页能做什么、常用路径、计费速查
+- [常见问题](https://www.mindtechassist.com/docs/)：按真实问题组织的 56 篇实操问答
+- 开发者接入：[MCP 使用指南](./developer/MCP.md) · [HTTP API 文档](./developer/API_DOC.md)
 
 ---
 
-## 蔓藤数字人开放平台
+## 产品文档
 
-[开放平台入口](https://my.feishu.cn/docx/GJQmddlq9oBoMHxARNfctQF4nTb)
+| 文档 | 说明 |
+|---|---|
+| [数字人服务功能](./product/数字人服务功能.md) | 克隆形象口播、PPT 讲解的功能说明、限制与计费 |
+| [数字人与语音合成服务](./product/数字人与语音合成服务.md) | 数字人视频与语音合成的能力地图、形象/音色管线 |
+| [AI 视频生成](./product/AI视频生成.md) | 文生/图生/首尾帧/全能参考，图片数字人能力与独立秒桶计费 |
+| [AI 音乐生成](./product/AI音乐生成.md) | 风格描述、歌词、目标时长、种子复现与计费 |
+| [音色转换](./product/音色转换.md) | 说话/音乐两种变声模式、使用流程与计费 |
+| [视频翻译](./product/视频翻译.md) | 转写、翻译、配音与口型同步的流程、计费与边界 |
+| [图片与视频处理](./product/图片与视频处理.md) | Agent 对话里的图片/视频处理能力与限制 |
+
+## 场景与实操指南
+
+| 指南 | 说明 |
+|---|---|
+| [产品全景与上手指南](./guides/产品全景与上手指南.md) | 新手路径、能力入口与价格速查 |
+| [PPT 讲解视频实操指南](./guides/PPT讲解视频实操指南.md) | 课件转讲解视频的完整流程、讲稿写法、费用与避坑 |
+| [安全培训课件转讲解视频](./guides/安全培训课件转讲解视频.md) | 宣贯、岗位规程、事故案例课件的视频化做法 |
+| [音乐生成案例集](./guides/音乐生成案例集.md) | 13 组可直接复用的风格描述与歌词 |
+
+## 技术文章与架构设计
+
+| 文档 | 说明 |
+|---|---|
+| [如何搭建 Agent 系统](./engineering/如何搭建Agent系统.md) | 方法论、八个步骤与一次真实落地经验 |
+| [Agent 工具调用实现原理](./engineering/Agent工具调用实现原理.md) | 工具注册、服务端循环、任务型工具与 Worker 线程池 |
+| [AI 会话统一模型设计](./engineering/AI会话统一模型-设计.md) | session / message / task 三层模型与写入协议 |
+| [知识库与对外咨询 H5 设计](./engineering/知识库与对外咨询H5-设计.md) | 问答对、流水存储、索引与多租户设计 |
+
+## 开发者
+
+| 文档 | 说明 |
+|---|---|
+| [MCP 使用指南](./developer/MCP.md) | 在 Claude Code / Codex 等客户端中接入平台能力 |
+| [API 接口文档](./developer/API_DOC.md) | HTTP 业务接口与调用示例 |
 
 ---
 
-## 离线部署应用
+## 关于本仓库
 
-| 产品 | 简介 | 使用帮助 |
-|------|------|----------|
-| 🤖 实时互动数字人 | [飞书文档](https://my.feishu.cn/wiki/EKx2wrNWpifcoSk3qd2c37lqnHr) |
-| 🤖 智能创作系统 | [飞书文档](https://my.feishu.cn/wiki/Mu5nwfNrqiytllkkrWhcuGbJnPh) |
-| 🤖 实时课件讲解互动系统 | [飞书文档](https://my.feishu.cn/wiki/JdlAwgTsNib47Ok1RWbcfHUcnLb) |
-| 🏭 企业知识库+数字人 | [飞书文档](https://my.feishu.cn/wiki/WkDQwyqgeiZ5yfk2CKnclbDBn8f) |
-
----
-
-## 其他资源
-
-- [在线服务定价方案](https://www.mindtechassist.com/subscribe)
-
+本仓库是蔓藤AI 对外产品与技术文档库，内容与线上产品口径保持同步；计费、限额等数字以官网页面与提交前报价为准。
