@@ -237,10 +237,9 @@ nextAction=blocked → 请用户补充信息
 |---|---|
 | `create_upload_ticket` | 生成本地上传票据，并返回可直接执行的 curl |
 | `import_media` | 登记已有素材链接，返回 `ref` |
-| `list_media` | 查看当前会话已导入的素材 |
+| `list_media` | 查看当前账号最近导入的素材（最多 50 份） |
 | `get_task` | 查询进度、产物、失败原因和下一步 |
 | `confirm_task` | 确认等待用户确认的任务 |
-| `query_tasks` | 查看当前会话最近任务 |
 
 需要在网页版继续完成的能力：可编辑 PPT 的逐页编辑与导出、字幕编辑。MCP 终端不提供任务卡或页面按钮，客户端应直接返回结果链接和操作说明。
 
@@ -251,7 +250,8 @@ nextAction=blocked → 请用户补充信息
 | 项 | 限制 |
 |---|---|
 | 上传 | 文档 20MB，其余 200MB；票据 10 分钟；每天最多 10 张；一票一文件 |
-| MCP 会话 | 2 小时；最多 50 份素材；最多 500 次真实工具调用 |
+| 调用配额 | 按账号每小时：真实工具 500 次、查询类 2000 次（进程内计数，多实例为每实例） |
+| 导入素材 | 每个账号按最近 50 份解析 `ref`（落库，重启/重连后仍可用） |
 | 轮询 | `wait_seconds` 取 0–30；同时等待请求有上限 |
 | 请求频率 | 按 IP 限流；触发后稍后重试 |
 | 终端能力 | 不能逐页编辑或导出可编辑 PPT；字幕编辑需网页版 |
@@ -261,7 +261,6 @@ nextAction=blocked → 请用户补充信息
 ## 8. 常见问题
 
 - **401**：`Authorization` 或 `x-api-key` 缺失、过期或无效；重新复制 token 并更新环境变量。
-- **404 + `-32001`**：`Mcp-Session-Id` 已过期或不属于当前账号；重新初始化会话。
 - **上传返回 403 / `InvalidPolicyDocument`**：上传票据过期；重新申请。
 - **`isError=true`**：查看 `errorMessage`，通常是参数、账户状态或上游服务问题。
 - **任务一直 `QUEUE`**：服务队列繁忙或 worker 暂时不可用；继续按 `retryAfterSeconds` 查询。
@@ -292,7 +291,7 @@ nextAction=blocked → 请用户补充信息
 }}
 ```
 
-响应头包含 `Mcp-Session-Id`。随后发送 `notifications/initialized`。
+服务端是无状态的：响应不返回 `Mcp-Session-Id`，客户端也不需要保存或回传它。随后发送 `notifications/initialized`。
 
 ### tools/list
 
@@ -330,4 +329,3 @@ nextAction=blocked → 请用户补充信息
 | -32601 | 方法不支持 | 200 |
 | -32602 | 参数错误或未知工具 | 200 |
 | -32603 | 服务端异常 | 500 |
-| -32001 | `Mcp-Session-Id` 不存在或不属于当前用户 | 404 |
